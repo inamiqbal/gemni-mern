@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SynergyTech | MERN & Agentic AI Solutions</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      /*
+        ----------------------------------
+        1. CSS Reset & Global Styles
+        ----------------------------------
+        */
+      :root {
+        --color-primary: #ffffff; /* Pure White */
+        --color-secondary: #f9f9f9; /* Off-White/Light Gray */
+        --color-text-dark: #1a1a1a; /* Near Black */
+        --color-accent: #00c9a7; /* Vibrant Teal */
+        --font-family: "Poppins", sans-serif;
+        --section-padding: 100px 0;
+        --max-width: 1200px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: var(--font-family);
+        color: var(--color-text-dark);
+        background-color: var(--color-primary);
+        line-height: 1.6;
+      }
+
+      a {
+        text-decoration: none;
+        color: var(--color-text-dark);
+        transition: color 0.3s ease;
+      }
+
+      .container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Strong Typography */
+      h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 20px;
+      }
+      h2 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 30px;
+        text-align: center;
+      }
+      h3 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+      p {
+        font-size: 1.125rem;
+        margin-bottom: 20px;
+      }
+
+      /* Minimal Button Styling */
+      .btn {
+        display: inline-block;
+        padding: 12px 30px;
+        background-color: var(--color-accent);
+        color: var(--color-primary);
+        border: none;
+        border-radius: 4px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+      }
+
+      .btn:hover {
+        background-color: #00a887; /* Slightly darker teal */
+        transform: translateY(-2px); /* Subtle lift */
+      }
+
+      /*
+        ----------------------------------
+        2. Header & Navigation
+        ----------------------------------
+        */
+      .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: rgba(
+          255,
+          255,
+          255,
+          0.95
+        ); /* Slight transparency for modernity */
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        z-index: 1000;
+      }
+
+      .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 80px;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--color-accent);
+        letter-spacing: -1px;
+      }
+
+      .nav-links {
+        list-style: none;
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 10px 15px;
+        font-weight: 600;
+        position: relative;
+      }
+
+      .nav-links a:hover {
+        color: var(--color-accent);
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: 5px;
+        left: 50%;
+        transform: translateX(-50%) scaleX(0);
+        width: 80%;
+        height: 2px;
+        background-color: var(--color-accent);
+        transition: transform 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        transform: translateX(-50%) scaleX(1);
+      }
+
+      /* Mobile Menu Toggle (hidden by default) */
+      .menu-toggle {
+        display: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      /*
+        ----------------------------------
+        3. Hero Section
+        ----------------------------------
+        */
+      #home {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding-top: 80px; /* Offset for fixed header */
+        text-align: left;
+      }
+
+      .hero-content {
+        max-width: 800px;
+      }
+
+      .hero-content p {
+        font-size: 1.35rem;
+        font-weight: 400;
+        color: #555;
+        margin-bottom: 40px;
+      }
+
+      /*
+        ----------------------------------
+        4. Services Overview (Grid)
+        ----------------------------------
+        */
+      #services {
+        padding: var(--section-padding);
+        background-color: var(--color-secondary);
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+        text-align: center;
+        margin-top: 60px;
+      }
+
+      .service-card {
+        padding: 40px;
+        border: 1px solid #eaeaea; /* Minimal border */
+        border-radius: 8px;
+        transition: all 0.3s ease;
+      }
+
+      .service-card:hover {
+        border-color: var(--color-accent);
+        box-shadow: 0 8px 15px rgba(0, 201, 167, 0.1); /* Subtle shadow on hover */
+      }
+
+      .service-card i {
+        font-size: 3rem;
+        color: var(--color-accent);
+        margin-bottom: 20px;
+      }
+
+      /*
+        ----------------------------------
+        5. Detailed Service Sections
+        ----------------------------------
+        */
+      .service-detail-section {
+        padding: var(--section-padding);
+        text-align: center;
+      }
+
+      .service-detail-section:nth-of-type(odd) {
+        background-color: var(--color-secondary);
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-top: 50px;
+      }
+
+      .feature-card {
+        padding: 30px;
+        text-align: left;
+      }
+
+      .feature-card i {
+        font-size: 2rem;
+        color: var(--color-accent);
+        margin-bottom: 10px;
+      }
+
+      /*
+        ----------------------------------
+        6. Process Section (Horizontal Timeline)
+        ----------------------------------
+        */
+      #process {
+        padding: var(--section-padding);
+        text-align: center;
+      }
+
+      .process-steps {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 60px;
+        position: relative;
+      }
+
+      .process-steps::before {
+        content: "";
+        position: absolute;
+        top: 35px;
+        left: 10%;
+        right: 10%;
+        height: 2px;
+        background-color: #e0e0e0;
+        z-index: 1;
+      }
+
+      .step {
+        flex: 1;
+        text-align: center;
+        z-index: 2;
+      }
+
+      .step-icon {
+        width: 70px;
+        height: 70px;
+        background-color: var(--color-accent);
+        color: var(--color-primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0 auto 20px auto;
+      }
+
+      .step-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+      }
+
+      /*
+        ----------------------------------
+        7. Contact/CTA Footer
+        ----------------------------------
+        */
+      #contact {
+        padding: var(--section-padding);
+        background-color: var(--color-secondary);
+        text-align: center;
+      }
+
+      .contact-content {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .contact-form input[type="text"],
+      .contact-form input[type="email"],
+      .contact-form textarea {
+        width: 100%;
+        padding: 15px;
+        margin-bottom: 20px;
+        border: 1px solid #e0e0e0;
+        border-radius: 4px;
+        font-family: var(--font-family);
+        font-size: 1rem;
+        transition: border-color 0.3s ease;
+      }
+
+      .contact-form textarea {
+        resize: vertical;
+        min-height: 150px;
+      }
+
+      .contact-form input:focus,
+      .contact-form textarea:focus {
+        outline: none;
+        border-color: var(--color-accent);
+      }
+
+      .contact-info {
+        margin-top: 40px;
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        font-size: 1rem;
+        color: #555;
+      }
+
+      .contact-info i {
+        color: var(--color-accent);
+        margin-right: 10px;
+      }
+
+      /*
+        ----------------------------------
+        8. Footer
+        ----------------------------------
+        */
+      .footer {
+        padding: 20px 0;
+        text-align: center;
+        border-top: 1px solid #eaeaea;
+        font-size: 0.9rem;
+        color: #777;
+      }
+
+      .social-links a {
+        margin: 0 10px;
+        color: #777;
+        font-size: 1.2rem;
+      }
+
+      .social-links a:hover {
+        color: var(--color-accent);
+      }
+
+      /*
+        ----------------------------------
+        9. Media Queries (Mobile-First)
+        ----------------------------------
+        */
+      @media (max-width: 1024px) {
+        h1 {
+          font-size: 2.8rem;
+        }
+        h2 {
+          font-size: 2rem;
+        }
+        p {
+          font-size: 1rem;
+        }
+        .process-steps::before {
+          display: none;
+        }
+        .process-steps {
+          flex-direction: column;
+          gap: 40px;
+        }
+        .step-icon {
+          margin-top: 20px;
+        }
+        .contact-info {
+          flex-direction: column;
+          gap: 20px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.2rem;
+        }
+        .nav-links {
+          display: none;
+          flex-direction: column;
+          width: 100%;
+          position: absolute;
+          top: 80px;
+          left: 0;
+          background-color: var(--color-primary);
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .nav-links.active {
+          display: flex;
+        }
+        .nav-links a {
+          text-align: center;
+          padding: 15px 0;
+          border-bottom: 1px solid var(--color-secondary);
+        }
+        .menu-toggle {
+          display: block;
+        }
+        .hero-content {
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container nav-content">
+        <div class="logo">SynergyTech</div>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#mern-stack">MERN Stack</a></li>
+            <li><a href="#agentic-ai">Agentic AI</a></li>
+            <li><a href="#process">Our Process</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="container">
+        <div class="hero-content">
+          <h1>Building Tomorrow's Web, Today.</h1>
+          <p>
+            MERN & Agentic AI Solutions for Scalable Digital Transformation. We
+            engineer modern, autonomous systems designed for unmatched
+            efficiency.
+          </p>
+          <a href="#contact" class="btn">Start Your Project</a>
+        </div>
+      </section>
+
+      <section id="services">
+        <div class="container">
+          <h2>Our Core Expertise</h2>
+          <div class="services-grid">
+            <div class="service-card">
+              <i class="fas fa-code"></i>
+              <h3>MERN Stack Development</h3>
+              <p>
+                Building lightning-fast, highly scalable web applications using
+                the MongoDB, Express, React, and Node.js stack.
+              </p>
+            </div>
+            <div class="service-card">
+              <i class="fas fa-robot"></i>
+              <h3>Agentic AI Solutions</h3>
+              <p>
+                Deploying intelligent, autonomous AI agents to optimize business
+                processes and drive adaptive learning.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="mern-stack" class="service-detail-section">
+        <div class="container">
+          <h2>Full-Stack Mastery: The MERN Advantage</h2>
+          <p class="service-description">
+            We harness the power of JavaScript across the entire stack—MongoDB
+            (Data), Express (Backend), React (Frontend), and Node.js (Server)—to
+            deliver unified, end-to-end solutions.
+          </p>
+          <div class="feature-grid">
+            <div class="feature-card">
+              <i class="fas fa-rocket"></i>
+              <h3>Speed & Performance</h3>
+              <p>
+                Fast development cycles and high runtime performance due to
+                modern component architecture and non-blocking I/O.
+              </p>
+            </div>
+            <div class="feature-card">
+              <i class="fas fa-layer-group"></i>
+              <h3>Scalability</h3>
+              <p>
+                Architecture built for growth, easily handling increasing user
+                loads and data volume with modern scaling techniques.
+              </p>
+            </div>
+            <div class="feature-card">
+              <i class="fas fa-sync-alt"></i>
+              <h3>Unified Codebase</h3>
+              <p>
+                Simplified maintenance and streamlined development as a single
+                language (JavaScript) covers both the frontend and backend.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="agentic-ai" class="service-detail-section">
+        <div class="container">
+          <h2>Intelligent Automation: Agentic AI Solutions</h2>
+          <p class="service-description">
+            Moving beyond simple machine learning, we build sophisticated,
+            multi-agent frameworks capable of self-directed decision-making and
+            problem-solving.
+          </p>
+          <div class="feature-grid">
+            <div class="feature-card">
+              <i class="fas fa-brain"></i>
+              <h3>Task Autonomy</h3>
+              <p>
+                AI agents that plan, execute, and monitor complex tasks
+                independently, reducing the need for human intervention.
+              </p>
+            </div>
+            <div class="feature-card">
+              <i class="fas fa-chart-line"></i>
+              <h3>Process Optimization</h3>
+              <p>
+                Autonomous systems that continuously analyze data and adapt
+                workflows for peak efficiency and resource allocation.
+              </p>
+            </div>
+            <div class="feature-card">
+              <i class="fas fa-seedling"></i>
+              <h3>Adaptive Learning</h3>
+              <p>
+                Systems that learn from their own experiences and interactions,
+                ensuring continuous improvement and future-proofing your
+                operations.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="process">
+        <div class="container">
+          <h2>Our Simple 4-Step Process</h2>
+          <div class="process-steps">
+            <div class="step">
+              <div class="step-icon">1</div>
+              <h3 class="step-title">Consult</h3>
+              <p>Discovery session to define goals and scope.</p>
+            </div>
+            <div class="step">
+              <div class="step-icon">2</div>
+              <h3 class="step-title">Develop</h3>
+              <p>Agile development using MERN or AI frameworks.</p>
+            </div>
+            <div class="step">
+              <div class="step-icon">3</div>
+              <h3 class="step-title">Integrate</h3>
+              <p>Seamless deployment and integration into existing systems.</p>
+            </div>
+            <div class="step">
+              <div class="step-icon">4</div>
+              <h3 class="step-title">Scale</h3>
+              <p>Optimization, maintenance, and preparation for growth.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container contact-content">
+          <h2>Ready to Transform Your Business?</h2>
+          <p>
+            Let's discuss how MERN and Agentic AI can drive your next
+            competitive advantage.
+          </p>
+          <form class="contact-form">
+            <input type="text" placeholder="Your Name" required />
+            <input type="email" placeholder="Your Email" required />
+            <textarea
+              placeholder="Your Message or Project Details"
+              required
+            ></textarea>
+            <button type="submit" class="btn">Send Inquiry</button>
+          </form>
+          <div class="contact-info">
+            <span><i class="fas fa-envelope"></i> contact@synergytech.com</span>
+            <span><i class="fas fa-phone"></i> (555) 123-4567</span>
+            <span
+              ><i class="fas fa-map-marker-alt"></i> Tech Hub, CA 94010</span
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="social-links">
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p>
+          &copy; 2024 SynergyTech. All rights reserved. |
+          <a href="#" style="color: #777">Privacy Policy</a>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      document
+        .querySelector(".menu-toggle")
+        .addEventListener("click", function () {
+          document.querySelector(".nav-links").classList.toggle("active");
+        });
+
+      document.querySelectorAll(".nav-links a").forEach((item) => {
+        item.addEventListener("click", function () {
+          // Close menu after clicking a link on mobile
+          if (window.innerWidth <= 768) {
+            document.querySelector(".nav-links").classList.remove("active");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
